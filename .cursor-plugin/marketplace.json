@@ -1,0 +1,17 @@
+{
+  "name": "stable1099",
+  "owner": {
+    "name": "StablecoinAtlas"
+  },
+  "metadata": {
+    "description": "IRS tax compliance skills for stablecoin business payments — form classification, cost-basis tracking, de minimis monitoring, 1099 generation, and audit trails.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "stable1099-tax-compliance",
+      "source": "./plugins/stable1099",
+      "description": "Eliminate dual-reporting tax gaps in stablecoin payments. Classifies IRS 1099 obligations, tracks cost basis across accounting methods, monitors de minimis thresholds, and generates audit-ready 1099-DA/NEC data — designed to work alongside Circle Skills."
+    }
+  ]
+}
