@@ -1,0 +1,184 @@
+---
+import Base from '../layouts/Base.astro';
+import PrimaryNav from '../components/PrimaryNav.astro';
+import NetworkBar from '../components/NetworkBar.astro';
+import NetworkFooter from '../components/NetworkFooter.astro';
+import { TaxSimulator } from '../components/simulator/TaxSimulator';
+---
+
+<Base
+  title="Stable1099 — Stablecoin Tax Reporting for Businesses"
+  description="The compliance layer for businesses that pay in stablecoins. Dual 1099 engine, cost-basis tracking, and de minimis monitoring for USDC, USDT, and qualifying stablecoins."
+>
+  <NetworkBar current="1099" />
+  <PrimaryNav activePage="/" />
+
+  <!-- Hero (dark) -->
+  <div class="hero-wrap">
+    <p class="hero-eyebrow">Form 1099-DA + GENIUS Act &middot; Tax Year 2026</p>
+    <h1 class="hero-title">Every stablecoin payment is two taxable events.</h1>
+    <p class="hero-tagline">
+      When your business pays a contractor in USDC, you owe a 1099-NEC for the payment
+      and trigger a 1099-DA for disposing of the asset. Stable1099 bridges both obligations
+      from a single transaction stream.
+    </p>
+    <div class="hero-actions">
+      <a href="/simulator" class="btn btn--primary">Run Tax Simulator &rarr;</a>
+      <a href="/forms" class="btn btn--secondary">Explore 1099 Forms</a>
+    </div>
+  </div>
+
+  <!-- Interactive Simulator (dark band) -->
+  <div class="band dark">
+    <div class="band-inner">
+      <div class="band-header band-header--center">
+        <p class="band-label">Interactive Tool</p>
+        <h2 class="band-title" style="color:#f1f5f9;">Stablecoin Payment Tax Simulator</h2>
+        <p class="band-body" style="color:#94a3b8; margin-left:auto; margin-right:auto;">
+          Model a stablecoin payment and see which IRS forms are triggered,
+          compare cost-basis methods, and monitor your de minimis threshold in real time.
+        </p>
+      </div>
+      <TaxSimulator client:visible />
+    </div>
+  </div>
+
+  <!-- Problem Statement (light) -->
+  <div class="band light">
+    <div class="band-inner">
+      <div class="band-header band-header--center">
+        <p class="band-label">The Dual Reporting Problem</p>
+        <h2 class="band-title">One Payment, Two Tax Obligations</h2>
+        <p class="band-body" style="margin-left:auto; margin-right:auto;">
+          The IRS classifies stablecoins as property, not currency. That means every
+          business use — paying a vendor, settling an invoice, rebalancing treasury —
+          creates a taxable disposition event on top of any traditional reporting obligation.
+        </p>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">1</div>
+          <div class="card-title">Traditional 1099</div>
+          <div class="card-desc">
+            1099-NEC for contractors, 1099-MISC for vendors, W-2 for employees —
+            valued at fair market value on the date of payment.
+          </div>
+          <div class="card-link">The payment obligation &rarr;</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">2</div>
+          <div class="card-title">Form 1099-DA</div>
+          <div class="card-desc">
+            Disposition of the stablecoin asset triggers cost-basis reporting.
+            Starting 2026, brokers must report basis — but many B2B payments fall below
+            the $10K de minimis threshold.
+          </div>
+          <div class="card-link">The asset obligation &rarr;</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">3</div>
+          <div class="card-title">The Gap</div>
+          <div class="card-desc">
+            Broker optional reporting means many stablecoin transactions aren't covered
+            by 1099-DA, pushing the compliance burden back onto the business itself.
+          </div>
+          <div class="card-link">Why Stable1099 exists &rarr;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats (dark) -->
+  <div class="band dark">
+    <div class="band-inner">
+      <div class="stat-strip">
+        <div>
+          <div class="stat-value">$10K</div>
+          <div class="stat-label">De minimis threshold for qualifying stablecoin reporting</div>
+        </div>
+        <div>
+          <div class="stat-value">$600</div>
+          <div class="stat-label">PDAP threshold for digital asset payment processors</div>
+        </div>
+        <div>
+          <div class="stat-value">Jan 2027</div>
+          <div class="stat-label">GENIUS Act full compliance deadline</div>
+        </div>
+        <div>
+          <div class="stat-value">2026</div>
+          <div class="stat-label">Cost-basis reporting begins for all broker transactions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Regulatory Timeline (light) -->
+  <div class="band light">
+    <div class="band-inner">
+      <div class="band-header band-header--center">
+        <p class="band-label">Compliance Timeline</p>
+        <h2 class="band-title">Three Converging Deadlines</h2>
+        <p class="band-body" style="margin-left:auto; margin-right:auto;">
+          The regulatory landscape for stablecoin tax reporting is tightening rapidly.
+          Businesses that haven't begun compliance planning are already behind.
+        </p>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">2025</div>
+          <div class="card-title">1099-DA Gross Proceeds</div>
+          <div class="card-desc">
+            Brokers began reporting transaction proceeds to the IRS. Good-faith
+            transition relief applied for this first year.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon">2026</div>
+          <div class="card-title">Cost-Basis Reporting</div>
+          <div class="card-desc">
+            Detailed cost-basis documentation now required for all broker-reported
+            transactions. Businesses must select and consistently apply an accounting method.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon">2027</div>
+          <div class="card-title">GENIUS Act Takes Effect</div>
+          <div class="card-desc">
+            Full compliance by January 18, 2027 — including issuer reserve requirements,
+            monthly audits, and enhanced reporting standards.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ecosystem Fit (dark) -->
+  <div class="band dark">
+    <div class="band-inner">
+      <div class="band-header band-header--center">
+        <p class="band-label">StablecoinAtlas Ecosystem</p>
+        <h2 class="band-title" style="color:#f1f5f9;">Where Stable1099 Fits</h2>
+        <p class="band-body" style="color:#94a3b8; margin-left:auto; margin-right:auto;">
+          Stable1099 is the tax information reporting layer connecting identity, payments,
+          and audit infrastructure across the atlas.
+        </p>
+      </div>
+      <div class="card-grid">
+        <a href="https://stablekyc.com" class="card">
+          <div class="card-title">StableKYC &rarr; Stable1099</div>
+          <div class="card-desc">KYC feeds W-9/TIN validation for 1099 recipients</div>
+        </a>
+        <a href="https://stable402.com" class="card">
+          <div class="card-title">Stable402 &rarr; Stable1099</div>
+          <div class="card-desc">x402 payment events become the transactions Stable1099 must report</div>
+        </a>
+        <a href="https://stableaudit.com" class="card">
+          <div class="card-title">Stable1099 &rarr; StableAudit</div>
+          <div class="card-desc">Audit trails from cost-basis tracking feed the compliance audit framework</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <NetworkFooter />
+</Base>

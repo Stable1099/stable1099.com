@@ -1,0 +1,28 @@
+---
+const sites = [
+  { label: 'StablecoinAtlas', href: 'https://stablecoinatlas.com' },
+  { label: 'Stable402',       href: 'https://stable402.com' },
+  { label: 'Stable1099',      href: 'https://stable1099.com' },
+  { label: 'StableVASP',      href: 'https://stablevasp.com' },
+  { label: 'StableKYC',       href: 'https://stablekyc.com' },
+  { label: 'StableAudit',     href: 'https://stableaudit.com' },
+  { label: 'StableCharter',   href: 'https://stablecharter.com' },
+  { label: 'StableHQLA',      href: 'https://stablehqla.com' },
+  { label: 'StableL1',        href: 'https://stablel1.com' },
+  { label: 'StableZKP',       href: 'https://stablezkp.com' },
+];
+---
+
+<footer class="network-footer">
+  <div class="network-footer-links">
+    {sites.map((site, i) => (
+      <>
+        <a class="network-footer-link" href={site.href}>{site.label}</a>
+        {i < sites.length - 1 && <span class="network-footer-sep">&middot;</span>}
+      </>
+    ))}
+  </div>
+  <div class="network-footer-note">
+    &copy; 2026 Stable1099.com &middot; <a href="mailto:leo@stablecoingenius.com">leo@stablecoingenius.com</a>
+  </div>
+</footer>

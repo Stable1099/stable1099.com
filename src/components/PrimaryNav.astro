@@ -1,0 +1,32 @@
+---
+interface Props {
+  activePage?: string;
+}
+const { activePage = '' } = Astro.props;
+
+const navLinks = [
+  { href: '/',           label: 'Home' },
+  { href: '/simulator',  label: 'Tax Simulator' },
+  { href: '/forms',      label: '1099 Forms' },
+  { href: '/timeline',   label: 'Timeline' },
+];
+---
+
+<header class="primary-nav">
+  <div class="container">
+    <a class="nav-logo" href="/">
+      <span class="nav-logo-mark">1099</span>
+      <span class="nav-logo-text">Stable1099</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      {navLinks.map((link) => (
+        <a
+          class:list={['nav-link', { 'nav-link--active': activePage === link.href }]}
+          href={link.href}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

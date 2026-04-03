@@ -1,0 +1,32 @@
+---
+interface Props {
+  current: 'atlas' | '402' | '1099' | 'vasp' | 'kyc' | 'audit' | 'charter';
+}
+const { current } = Astro.props;
+
+const sites = [
+  { id: 'atlas',   label: 'StablecoinAtlas', href: 'https://stablecoinatlas.com' },
+  { id: '402',     label: 'Stable402',       href: 'https://stable402.com' },
+  { id: '1099',    label: 'Stable1099',      href: 'https://stable1099.com' },
+  { id: 'vasp',    label: 'StableVASP',      href: 'https://stablevasp.com' },
+  { id: 'kyc',     label: 'StableKYC',       href: 'https://stablekyc.com' },
+  { id: 'audit',   label: 'StableAudit',     href: 'https://stableaudit.com' },
+  { id: 'charter', label: 'StableCharter',   href: 'https://stablecharter.com' },
+];
+---
+
+<nav class="network-bar" aria-label="Platform navigation">
+  {sites.map((site, i) => (
+    <>
+      {site.id === current
+        ? <span class="network-current">{site.label}</span>
+        : <a class="network-link" href={site.href}>{site.label}</a>
+      }
+      {i < sites.length - 1 && <span class="network-sep">&middot;</span>}
+    </>
+  ))}
+  <span class="network-badge">
+    <span class="network-badge-dot" aria-hidden="true"></span>
+    Building in public &middot; April 2026
+  </span>
+</nav>

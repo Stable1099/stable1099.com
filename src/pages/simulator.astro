@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import PrimaryNav from '../components/PrimaryNav.astro';
+import NetworkBar from '../components/NetworkBar.astro';
+import NetworkFooter from '../components/NetworkFooter.astro';
+import { TaxSimulator } from '../components/simulator/TaxSimulator';
+---
+
+<Base
+  title="Tax Simulator — Stable1099"
+  description="Interactive stablecoin payment tax simulator. Model a payment, see which IRS forms are triggered, compare cost-basis methods, and monitor de minimis thresholds."
+>
+  <NetworkBar current="1099" />
+  <PrimaryNav activePage="/simulator" />
+
+  <div class="hero-wrap" style="padding-bottom:2rem;">
+    <p class="hero-eyebrow">Interactive Tool</p>
+    <h1 class="hero-title">Stablecoin Payment Tax Simulator</h1>
+    <p class="hero-tagline">
+      Enter a payment scenario and see the full tax picture: which IRS forms are triggered,
+      gain/loss under four cost-basis methods, and your proximity to the $10,000 de minimis threshold.
+    </p>
+  </div>
+
+  <div class="band dark" style="padding-top:2rem;">
+    <div class="band-inner">
+      <TaxSimulator client:load />
+    </div>
+  </div>
+
+  <div class="band light">
+    <div class="band-inner">
+      <div class="band-header">
+        <p class="band-label">How It Works</p>
+        <h2 class="band-title">Understanding the Simulator</h2>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">1. Choose a Scenario</div>
+          <div class="card-desc">
+            Select from preset scenarios or configure your own: transaction type, stablecoin,
+            amount, and year-to-date proceeds.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">2. See Forms Triggered</div>
+          <div class="card-desc">
+            The engine classifies which IRS forms (1099-NEC, 1099-DA, 1099-MISC, W-2) are
+            required, conditional, or not applicable based on your inputs.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">3. Compare Cost Basis</div>
+          <div class="card-desc">
+            Four accounting methods (FIFO, LIFO, HIFO, Specific ID) are computed simultaneously
+            so you can see how method selection impacts your gain/loss.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">4. Monitor Thresholds</div>
+          <div class="card-desc">
+            The de minimis gauge tracks your year-to-date stablecoin proceeds against
+            the $10,000 qualifying stablecoin threshold and $600 PDAP threshold.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <NetworkFooter />
+</Base>

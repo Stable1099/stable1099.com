@@ -1,0 +1,335 @@
+---
+import Base from '../layouts/Base.astro';
+import PrimaryNav from '../components/PrimaryNav.astro';
+import NetworkBar from '../components/NetworkBar.astro';
+import NetworkFooter from '../components/NetworkFooter.astro';
+---
+
+<Base
+  title="1099 Forms Reference — Stable1099"
+  description="Complete reference guide to every IRS information return triggered by stablecoin transactions: 1099-DA, 1099-NEC, 1099-MISC, and W-2 obligations for businesses."
+>
+  <NetworkBar current="1099" />
+  <PrimaryNav activePage="/forms" />
+
+  <div class="hero-wrap" style="padding-bottom:2.5rem;">
+    <p class="hero-eyebrow">IRS Information Returns</p>
+    <h1 class="hero-title">Which 1099 does your stablecoin payment trigger?</h1>
+    <p class="hero-tagline">
+      Every stablecoin transaction can trigger one or more IRS information returns.
+      This reference maps each transaction type to its filing obligations, thresholds,
+      and deadlines.
+    </p>
+  </div>
+
+  <!-- Form 1099-DA (dark) -->
+  <div class="band dark">
+    <div class="band-inner">
+      <div class="band-header">
+        <p class="band-label">Digital Asset Disposition</p>
+        <h2 class="band-title" style="color:#f1f5f9;">Form 1099-DA</h2>
+        <p class="band-body" style="color:#94a3b8;">
+          Introduced for tax year 2025, this is the new form for reporting gross proceeds
+          from digital asset transactions. Because stablecoins are property (not currency),
+          every business use of a stablecoin is a disposition that triggers 1099-DA reporting.
+        </p>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title" style="color:#fb923c;">When It's Filed</div>
+          <div class="card-desc">
+            Any sale, exchange, or disposition of a digital asset by a broker on behalf
+            of a customer. This includes spending stablecoins to pay vendors, swapping
+            between stablecoins, or converting to fiat.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="color:#fb923c;">Key Thresholds</div>
+          <div class="card-desc">
+            <strong style="color:#f1f5f9;">$10,000</strong> — Qualifying stablecoin de minimis.
+            Brokers using the optional method can skip reporting if aggregate stablecoin
+            proceeds stay under $10K/year per customer.<br/><br/>
+            <strong style="color:#f1f5f9;">$600</strong> — PDAP (Processor of Digital Asset
+            Payments) de minimis threshold.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="color:#fb923c;">What Changed in 2026</div>
+          <div class="card-desc">
+            Cost-basis reporting is now required for transactions starting January 1, 2026.
+            Brokers must report acquisition date, cost basis, and gain/loss — not just
+            gross proceeds. The good-faith penalty relief from 2025 has expired.
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:2rem;">
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-title" style="color:#fbbf24;">The Business Gap</div>
+            <div class="card-desc">
+              The de minimis threshold means many B2B stablecoin payments won't be reported
+              by brokers at all. If you pay 20 contractors $3K each in USDC via different wallets,
+              the broker sees each under $10K and may skip reporting. But <em>you</em> still owe
+              the IRS documentation of every disposition.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="color:#fbbf24;">Optional Reporting Methods</div>
+            <div class="card-desc">
+              Brokers can aggregate qualifying stablecoin sales on a single 1099-DA per stablecoin
+              type. Non-designated stablecoin sales can be omitted entirely under the optional method.
+              This simplifies broker compliance but shifts the burden to the business payer.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form 1099-NEC (light) -->
+  <div class="band light">
+    <div class="band-inner">
+      <div class="band-header">
+        <p class="band-label">Contractor Payments</p>
+        <h2 class="band-title">Form 1099-NEC</h2>
+        <p class="band-body">
+          Nonemployee compensation of $600 or more paid to a contractor must be reported
+          on Form 1099-NEC — regardless of whether the payment was made in dollars, USDC,
+          or any other stablecoin. The amount reported is the fair market value of the
+          stablecoin on the date of payment.
+        </p>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Threshold</div>
+          <div class="card-desc">
+            <strong>$600</strong> in nonemployee compensation during the tax year.
+            Unlike 1099-DA, there is no optional reporting method — if you hit $600,
+            you file.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Due Date</div>
+          <div class="card-desc">
+            <strong>January 31</strong> of the year following the tax year, filed with
+            the IRS and furnished to the recipient. E-filing required if you file 10+
+            information returns.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">W-9 Requirement</div>
+          <div class="card-desc">
+            You must collect a W-9 (TIN) from the recipient <em>before</em> payment.
+            If no TIN is on file, you're required to withhold <strong>24%</strong> for
+            backup withholding under IRC &sect;3406.
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:2rem; padding:1.25rem; border-radius:10px; border:1px solid #e2e8f0; background:#ffffff;">
+        <p style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#0D9488; margin-bottom:0.5rem;">
+          The Dual-Filing Reality
+        </p>
+        <p style="font-size:0.875rem; color:#475569; line-height:1.7;">
+          When you pay a contractor $5,000 in USDC, you file a <strong style="color:#0f172a;">1099-NEC</strong> for the $5,000 payment
+          <em>and</em> the disposition of 5,000 USDC triggers a <strong style="color:#0f172a;">1099-DA</strong> event on the asset side.
+          These are two separate obligations from a single business action. This is the core problem Stable1099 solves.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form 1099-MISC (dark) -->
+  <div class="band dark">
+    <div class="band-inner">
+      <div class="band-header">
+        <p class="band-label">Vendor &amp; Service Payments</p>
+        <h2 class="band-title" style="color:#f1f5f9;">Form 1099-MISC</h2>
+        <p class="band-body" style="color:#94a3b8;">
+          Payments for rent, services, prizes, awards, and other miscellaneous income
+          of $600 or more require a 1099-MISC. When paid in stablecoins, the same
+          dual-filing obligation applies — 1099-MISC for the payment, 1099-DA for the
+          asset disposition.
+        </p>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title" style="color:#60a5fa;">Common Boxes</div>
+          <div class="card-desc">
+            <strong style="color:#f1f5f9;">Box 1</strong> — Rents<br/>
+            <strong style="color:#f1f5f9;">Box 2</strong> — Royalties<br/>
+            <strong style="color:#f1f5f9;">Box 6</strong> — Medical/health care payments<br/>
+            <strong style="color:#f1f5f9;">Box 10</strong> — Gross proceeds to an attorney
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="color:#60a5fa;">vs. 1099-NEC</div>
+          <div class="card-desc">
+            1099-NEC covers nonemployee compensation (contractors doing work for you).
+            1099-MISC covers everything else — rent to a landlord, legal fees to a law firm,
+            prize payments. If you're paying someone to <em>do work</em>, use NEC.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="color:#60a5fa;">Due Date</div>
+          <div class="card-desc">
+            <strong style="color:#f1f5f9;">March 31</strong> for e-filing to the IRS
+            (February 28 for paper). Recipient copies due <strong style="color:#f1f5f9;">January 31</strong>.
+            Later deadline than 1099-NEC gives more preparation time.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- W-2 (light) -->
+  <div class="band light">
+    <div class="band-inner">
+      <div class="band-header">
+        <p class="band-label">Employee Wages</p>
+        <h2 class="band-title">Form W-2</h2>
+        <p class="band-body">
+          If you pay employees in stablecoins, the payment is wages subject to income tax
+          withholding, FICA, and Medicare — valued at fair market value on the date of payment.
+          The W-2 obligation is the same as cash wages, but the stablecoin disposition still
+          creates a separate taxable event for the employer.
+        </p>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Withholding</div>
+          <div class="card-desc">
+            Employers must withhold federal income tax, Social Security (6.2%), and
+            Medicare (1.45%) from the fair market value. This is operationally complex
+            when paying in stablecoins — you may need to withhold a portion in fiat.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Employer Side</div>
+          <div class="card-desc">
+            The employer's matching FICA/Medicare plus the 1099-DA disposition event on the
+            stablecoins used for payroll. Treasury teams must track the cost basis of every
+            stablecoin lot used for wage payments.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">State Considerations</div>
+          <div class="card-desc">
+            State wage payment laws vary. Some states require wages to be paid in "lawful
+            money" which may not include stablecoins. Check your state's labor code before
+            implementing stablecoin payroll.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transaction Type Matrix (dark) -->
+  <div class="band dark">
+    <div class="band-inner">
+      <div class="band-header band-header--center">
+        <p class="band-label">Quick Reference</p>
+        <h2 class="band-title" style="color:#f1f5f9;">Transaction Type &rarr; Form Matrix</h2>
+        <p class="band-body" style="color:#94a3b8; margin-left:auto; margin-right:auto;">
+          Every stablecoin transaction maps to a specific set of IRS obligations.
+          Use the interactive Tax Simulator for a detailed analysis of your specific scenario.
+        </p>
+      </div>
+      <div style="overflow-x:auto; border:1px solid rgba(148,163,184,0.1); border-radius:10px; background:#111827;">
+        <table style="width:100%; border-collapse:collapse; font-size:0.84rem;">
+          <thead>
+            <tr>
+              <th style="text-align:left; padding:0.875rem 1rem; border-bottom:1px solid rgba(148,163,184,0.1); color:#f1f5f9; font-weight:600; background:#0f172a;">Transaction</th>
+              <th style="text-align:center; padding:0.875rem 1rem; border-bottom:1px solid rgba(148,163,184,0.1); color:#fb923c; font-weight:600; background:#0f172a;">1099-DA</th>
+              <th style="text-align:center; padding:0.875rem 1rem; border-bottom:1px solid rgba(148,163,184,0.1); color:#34d399; font-weight:600; background:#0f172a;">1099-NEC</th>
+              <th style="text-align:center; padding:0.875rem 1rem; border-bottom:1px solid rgba(148,163,184,0.1); color:#60a5fa; font-weight:600; background:#0f172a;">1099-MISC</th>
+              <th style="text-align:center; padding:0.875rem 1rem; border-bottom:1px solid rgba(148,163,184,0.1); color:#c084fc; font-weight:600; background:#0f172a;">W-2</th>
+              <th style="text-align:left; padding:0.875rem 1rem; border-bottom:1px solid rgba(148,163,184,0.1); color:#94a3b8; font-weight:600; background:#0f172a;">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); color:#f1f5f9; font-weight:500;">Contractor payment</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); text-align:center; color:#34d399;">Yes</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); text-align:center; color:#34d399;">Yes</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); text-align:center; color:#4b5563;">&mdash;</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); text-align:center; color:#4b5563;">&mdash;</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); color:#94a3b8;">Dual filing: NEC for payment + DA for disposition</td>
+            </tr>
+            <tr>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); color:#f1f5f9; font-weight:500;">Vendor payment</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); text-align:center; color:#34d399;">Yes</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); text-align:center; color:#4b5563;">&mdash;</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); text-align:center; color:#fbbf24;">If applicable</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); text-align:center; color:#4b5563;">&mdash;</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); color:#94a3b8;">MISC only if rent, services, legal, or medical</td>
+            </tr>
+            <tr>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); color:#f1f5f9; font-weight:500;">Employee payroll</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); text-align:center; color:#34d399;">Yes</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); text-align:center; color:#4b5563;">&mdash;</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); text-align:center; color:#4b5563;">&mdash;</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); text-align:center; color:#34d399;">Yes</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); color:#94a3b8;">Withholding required on FMV; state law varies</td>
+            </tr>
+            <tr>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); color:#f1f5f9; font-weight:500;">Treasury rebalance</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); text-align:center; color:#34d399;">Yes</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); text-align:center; color:#4b5563;">&mdash;</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); text-align:center; color:#4b5563;">&mdash;</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); text-align:center; color:#4b5563;">&mdash;</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); color:#94a3b8;">USDC&rarr;USDT swap is a taxable disposition</td>
+            </tr>
+            <tr>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); color:#f1f5f9; font-weight:500;">Fiat conversion</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); text-align:center; color:#34d399;">Yes</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); text-align:center; color:#4b5563;">&mdash;</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); text-align:center; color:#4b5563;">&mdash;</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); text-align:center; color:#4b5563;">&mdash;</td>
+              <td style="padding:0.75rem 1rem; border-bottom:1px solid rgba(148,163,184,0.06); color:#94a3b8;">Off-ramp to USD is a sale of digital asset</td>
+            </tr>
+            <tr>
+              <td style="padding:0.75rem 1rem; color:#f1f5f9; font-weight:500;">Wallet transfer</td>
+              <td style="padding:0.75rem 1rem; text-align:center; color:#4b5563;">&mdash;</td>
+              <td style="padding:0.75rem 1rem; text-align:center; color:#4b5563;">&mdash;</td>
+              <td style="padding:0.75rem 1rem; text-align:center; color:#4b5563;">&mdash;</td>
+              <td style="padding:0.75rem 1rem; text-align:center; color:#4b5563;">&mdash;</td>
+              <td style="padding:0.75rem 1rem; color:#94a3b8;">Same-owner transfer — no taxable event</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="text-align:center; margin-top:2rem;">
+        <a href="/simulator" class="btn btn--primary">Run the Tax Simulator &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- IRS Sources (light) -->
+  <div class="band light">
+    <div class="band-inner">
+      <div class="band-header band-header--center">
+        <p class="band-label">Primary Sources</p>
+        <h2 class="band-title">IRS Guidance &amp; Regulatory References</h2>
+      </div>
+      <div class="card-grid">
+        <a href="https://www.irs.gov/instructions/i1099da" class="card" target="_blank" rel="noopener">
+          <div class="card-title">Form 1099-DA Instructions (2025)</div>
+          <div class="card-desc">Official IRS instructions for reporting digital asset proceeds from broker transactions.</div>
+          <div class="card-link">irs.gov &rarr;</div>
+        </a>
+        <a href="https://www.irs.gov/about-irs/corrections-to-the-2025-instructions-for-form-1099-da-de-minimis-rules-for-reporting-certain-sales-of-digital-assets-and-optional-reporting-methods" class="card" target="_blank" rel="noopener">
+          <div class="card-title">De Minimis Rules &amp; Optional Reporting</div>
+          <div class="card-desc">Corrections and clarifications on the $10,000 stablecoin threshold and $600 PDAP threshold.</div>
+          <div class="card-link">irs.gov &rarr;</div>
+        </a>
+        <a href="https://www.congress.gov/bill/119th-congress/senate-bill/1582/text" class="card" target="_blank" rel="noopener">
+          <div class="card-title">GENIUS Act (S.1582)</div>
+          <div class="card-desc">Full text of the Guiding and Establishing National Innovation for U.S. Stablecoins Act.</div>
+          <div class="card-link">congress.gov &rarr;</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <NetworkFooter />
+</Base>

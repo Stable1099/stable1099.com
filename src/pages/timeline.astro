@@ -1,0 +1,181 @@
+---
+import Base from '../layouts/Base.astro';
+import PrimaryNav from '../components/PrimaryNav.astro';
+import NetworkBar from '../components/NetworkBar.astro';
+import NetworkFooter from '../components/NetworkFooter.astro';
+import { ComplianceTimeline } from '../components/simulator/ComplianceTimeline';
+---
+
+<Base
+  title="Compliance Timeline — Stable1099"
+  description="Interactive timeline of stablecoin tax compliance deadlines: Form 1099-DA rollout, cost-basis reporting, and GENIUS Act milestones from 2025 through 2027."
+>
+  <NetworkBar current="1099" />
+  <PrimaryNav activePage="/timeline" />
+
+  <div class="hero-wrap" style="padding-bottom:2.5rem;">
+    <p class="hero-eyebrow">2025 &mdash; 2027</p>
+    <h1 class="hero-title">The compliance window is closing.</h1>
+    <p class="hero-tagline">
+      Three regulatory forces are converging: 1099-DA reporting, cost-basis requirements,
+      and the GENIUS Act. Hover over each milestone to see what it means for your business.
+    </p>
+  </div>
+
+  <!-- Interactive Timeline (dark) -->
+  <div class="band dark">
+    <div class="band-inner">
+      <div class="band-header band-header--center">
+        <p class="band-label">Interactive Timeline</p>
+        <h2 class="band-title" style="color:#f1f5f9;">Three Converging Deadlines</h2>
+        <p class="band-body" style="color:#94a3b8; margin-left:auto; margin-right:auto;">
+          Each dot represents a regulatory milestone. The dashed line marks today.
+          Watch the animation walk through each event, or hover for details.
+        </p>
+      </div>
+      <ComplianceTimeline client:load />
+    </div>
+  </div>
+
+  <!-- Phase Details (alternating light/dark) -->
+
+  <!-- Phase 1: 2025 Transition (light) -->
+  <div class="band light">
+    <div class="band-inner">
+      <div class="band-header">
+        <p class="band-label">Phase 1 &mdash; 2025</p>
+        <h2 class="band-title">Transition Year</h2>
+        <p class="band-body">
+          The IRS introduced Form 1099-DA for the first time, requiring brokers to report
+          gross proceeds from digital asset transactions. A good-faith penalty safe harbor
+          gave early filers room for error.
+        </p>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">What Happened</div>
+          <div class="card-desc">
+            Brokers like Coinbase began generating 1099-DAs for customer transactions.
+            The optional reporting method for qualifying stablecoins established the
+            $10,000 de minimis threshold.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">What Businesses Should Have Done</div>
+          <div class="card-desc">
+            Cataloged all stablecoin wallets and platforms. Begun collecting W-9s from
+            stablecoin payment recipients. Documented acquisition dates and cost basis
+            for all stablecoin holdings.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">The GENIUS Act Signed</div>
+          <div class="card-desc">
+            S.1582 signed July 18, 2025, starting the 18-month countdown. Reserve backing
+            requirements, monthly audits, and AML reporting standards were established
+            in law for the first time.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 2: 2026 Active (dark) -->
+  <div class="band dark">
+    <div class="band-inner">
+      <div class="band-header">
+        <p class="band-label">Phase 2 &mdash; 2026</p>
+        <h2 class="band-title" style="color:#f1f5f9;">Cost-Basis Year (You Are Here)</h2>
+        <p class="band-body" style="color:#94a3b8;">
+          The critical compliance year. Every stablecoin transaction from January 1 forward
+          requires cost-basis documentation. Brokers must now report basis data, and the
+          OCC is writing GENIUS Act implementation rules.
+        </p>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title" style="color:#60a5fa;">What's Active Now</div>
+          <div class="card-desc">
+            Cost-basis reporting for all 2026 transactions. Businesses must select FIFO,
+            LIFO, HIFO, or Specific ID and apply it consistently across all wallets and
+            platforms for the entire tax year.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="color:#fbbf24;">What's Coming</div>
+          <div class="card-desc">
+            OCC final regulations due by July 2026. If issued, the GENIUS Act takes effect
+            120 days later — potentially as early as November 2026, beating the January 2027
+            backstop deadline.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="color:#f472b6;">What's At Risk</div>
+          <div class="card-desc">
+            Businesses not tracking cost basis right now will face retroactive remediation
+            when 2026 1099-DAs are due in early 2027. The cost of reconstruction far exceeds
+            the cost of real-time tracking.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 3: 2027 Deadline (light) -->
+  <div class="band light">
+    <div class="band-inner">
+      <div class="band-header">
+        <p class="band-label">Phase 3 &mdash; 2027</p>
+        <h2 class="band-title">Full Compliance</h2>
+        <p class="band-body">
+          All three regulatory tracks converge. The GENIUS Act takes full effect,
+          cost-basis 1099-DAs are filed for the first time, and there is no further
+          transition relief.
+        </p>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">January 18: GENIUS Act</div>
+          <div class="card-desc">
+            1:1 reserve backing, monthly reserve composition disclosure on issuer websites,
+            monthly examination by registered public accounting firms, and standards for
+            identifying and reporting illicit stablecoin activity.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">March: First Cost-Basis 1099-DAs</div>
+          <div class="card-desc">
+            Brokers file 1099-DAs with acquisition date, cost basis, and gain/loss data for
+            all 2026 transactions. Businesses without records face IRS scrutiny and potential
+            penalties.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">The New Normal</div>
+          <div class="card-desc">
+            Stablecoin tax compliance becomes a permanent operational requirement — not a
+            one-time project. Businesses need ongoing infrastructure for classification,
+            cost-basis tracking, and information return generation.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA (dark) -->
+  <div class="band dark">
+    <div class="band-inner" style="text-align:center;">
+      <p class="band-label">Don't wait for 2027</p>
+      <h2 class="band-title" style="color:#f1f5f9; margin-bottom:1rem;">Start tracking today.</h2>
+      <p class="band-body" style="color:#94a3b8; margin-left:auto; margin-right:auto; margin-bottom:2rem;">
+        The Tax Simulator models your specific payment scenarios and shows exactly
+        which forms are triggered and how cost-basis method selection impacts your position.
+      </p>
+      <a href="/simulator" class="btn btn--primary" style="font-size:1rem; padding:0.875rem 2rem;">
+        Run Tax Simulator &rarr;
+      </a>
+    </div>
+  </div>
+
+  <NetworkFooter />
+</Base>
